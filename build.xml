@@ -71,7 +71,9 @@ resource: "[{'class':'${class}','bundleName':'${bundlename}','bundleVersion':'${
   <target name="compile" depends="copy"
         description="compile the source " >
     <!-- Compile ACF-Infinspan source -->
-    <javac srcdir="${temp}" source="11" target="11" destdir="${build}" debug="true" debuglevel="lines,vars,source">
+    <javac srcdir="${temp}" destdir="${build}" debug="true" debuglevel="lines,vars,source">
+      <compilerarg value="--release"/>
+      <compilerarg value="11"/>
       <classpath refid="classpath" />
     </javac>
   </target>
